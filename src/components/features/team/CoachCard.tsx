@@ -2,6 +2,7 @@ import Image from "next/image";
 import { JSX } from "react";
 
 import { cn } from "@/lib/utils";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { CoachProps } from "@/src/types/team-props";
 
 export default function CoachCard({
@@ -11,6 +12,7 @@ export default function CoachCard({
   age,
   className,
 }: CoachProps): JSX.Element {
+  const coachCardContent = SITE_DATA.pages.team.cards;
   return (
     <article
       className={cn(
@@ -37,7 +39,7 @@ export default function CoachCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary/65 sm:text-[11px]">
-              Staff técnico
+              {coachCardContent.coachEyebrow}
             </p>
             <h3 className="mt-2 break-words text-lg font-bold leading-tight tracking-tight text-primary md:text-xl">
               {name}
@@ -46,7 +48,7 @@ export default function CoachCard({
 
           {age ? (
             <span className="shrink-0 border border-primary/10 px-3 py-1 text-[11px] font-semibold text-primary/75 sm:text-xs">
-              {age} anos
+              {age} {SITE_DATA.common.labels.ageSuffix}
             </span>
           ) : null}
         </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JSX } from "react";
 
 import { Button } from "@/src/components/ui/button";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { SPONSORS } from "@/src/constants/data/sponsors.constants";
 
 const visibleSponsors = SPONSORS.filter(
@@ -10,6 +11,8 @@ const visibleSponsors = SPONSORS.filter(
 );
 
 export default function HomeSponsorsSection(): JSX.Element {
+  const sponsorsContent = SITE_DATA.home.sponsors;
+
   return (
     <section
       aria-labelledby="home-sponsors-title"
@@ -18,31 +21,28 @@ export default function HomeSponsorsSection(): JSX.Element {
       <div className="flex flex-col gap-10 border-b border-primary/8 pb-10 lg:gap-14 lg:pb-12">
         <div className="space-y-5">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-            Sponsors
+            {sponsorsContent.eyebrow}
           </p>
           <h2
             id="home-sponsors-title"
             className="max-w-3xl text-3xl font-bold tracking-tight text-primary md:text-5xl"
           >
-            Parceiros que ajudam o clube a crescer com mais consistência e mais
-            presença.
+            {sponsorsContent.title}
           </h2>
         </div>
 
         <div className="space-y-6">
           <div className="flex items-center justify-between gap-4 border-b border-primary/8 pb-4">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-              Rede de apoio local
+              {sponsorsContent.sectionLabel}
             </p>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary/40">
-              {visibleSponsors.length} parceiros
+              {visibleSponsors.length} {sponsorsContent.countSuffix}
             </p>
           </div>
 
           <p className="max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
-            Cada parceiro reforça a ligação do clube ao território, ajuda a
-            sustentar a época e contribui para uma imagem mais sólida dentro e
-            fora de campo.
+            {sponsorsContent.description}
           </p>
 
           <Button
@@ -51,7 +51,7 @@ export default function HomeSponsorsSection(): JSX.Element {
             size="lg"
             className="rounded-sm px-6 py-4"
           >
-            <Link href="/contacto">Tornar-se patrocinador</Link>
+            <Link href="/contacto">{sponsorsContent.cta}</Link>
           </Button>
         </div>
       </div>
@@ -81,10 +81,10 @@ export default function HomeSponsorsSection(): JSX.Element {
 
             <div className="space-y-3 pt-5">
               <p className="text-base font-semibold text-primary">
-                {sponsor.name || "Parceiro local"}
+                {sponsor.name || SITE_DATA.common.labels.localPartner}
               </p>
               <p className="text-sm leading-7 text-muted-foreground">
-                Presença local, apoio ao clube e valorização do futebol amador.
+                {sponsorsContent.cardDescription}
               </p>
 
               {sponsor.website ? (
@@ -94,7 +94,7 @@ export default function HomeSponsorsSection(): JSX.Element {
                   rel="noreferrer"
                   className="inline-flex pt-1 text-sm font-semibold text-[#1375d0] hover:underline"
                 >
-                  Visitar
+                  {SITE_DATA.common.cta.visit}
                 </Link>
               ) : null}
             </div>

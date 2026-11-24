@@ -1,5 +1,5 @@
 // ---------- React/Next ----------
-import Image from "next/image";
+import type { Metadata } from "next";
 import { JSX } from "react";
 
 // ---------- Components ----------
@@ -8,6 +8,7 @@ import CoachCard from "@/src/components/features/team/CoachCard";
 import PlayerCard from "@/src/components/features/team/PlayerCard";
 import { PlayersSection } from "@/src/components/features/team/PlayerSection";
 import { SiteSection } from "@/src/components/layout/SiteSection";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 
 // ---------- Constants ----------
 import {
@@ -18,35 +19,41 @@ import {
   Midfielders,
 } from "@/src/constants/data/team.constants";
 
+export const metadata: Metadata = {
+  title: SITE_DATA.seo.team.title,
+  description: SITE_DATA.seo.team.description,
+  openGraph: {
+    title: SITE_DATA.seo.team.title,
+    description: SITE_DATA.seo.team.description,
+  },
+};
+
 /**
  * A page that displays the team's players, coaches and other staff for the 2025/2026 season.
  * @returns {JSX.Element} - the team page component
  */
 export default function TeamPage(): JSX.Element {
   const coaches = Coachs.filter(({ name }) => name.trim().length > 0);
+  const teamPageContent = SITE_DATA.pages.team;
   const squadSections = [
     {
-      sectionName: "Guarda-redes",
-      description:
-        "Segurança entre os postes, presença na área e primeira construção desde trás.",
+      sectionName: teamPageContent.sections.goalkeepers.title,
+      description: teamPageContent.sections.goalkeepers.description,
       players: Goalkeepers,
     },
     {
-      sectionName: "Defesas",
-      description:
-        "Solidez, agressividade no duelo e equilíbrio para proteger a equipa em todos os momentos.",
+      sectionName: teamPageContent.sections.defenders.title,
+      description: teamPageContent.sections.defenders.description,
       players: Defenders,
     },
     {
-      sectionName: "Médios",
-      description:
-        "Critério com bola, intensidade sem bola e ligação entre setores ao longo do jogo.",
+      sectionName: teamPageContent.sections.midfielders.title,
+      description: teamPageContent.sections.midfielders.description,
       players: Midfielders,
     },
     {
-      sectionName: "Avançados",
-      description:
-        "Profundidade, criatividade e capacidade para decidir perto da baliza adversária.",
+      sectionName: teamPageContent.sections.forwards.title,
+      description: teamPageContent.sections.forwards.description,
       players: Forwards,
     },
   ];
@@ -55,9 +62,9 @@ export default function TeamPage(): JSX.Element {
     <SiteSection className="pt-28 md:pt-32" size="wide">
       <div className="space-y-12">
         <PageIntro
-          eyebrow="Plantel 2025/2026"
-          title="A Nossa Equipa"
-          description="Um grupo construído para competir com identidade, ambição e espírito coletivo. Aqui encontras o plantel principal e a equipa técnica que representam a A.D. Azias nesta época."
+          eyebrow={teamPageContent.eyebrow}
+          title={teamPageContent.title}
+          description={teamPageContent.description}
         />
 
         {squadSections.map(({ sectionName, description, players }) => (
@@ -75,9 +82,9 @@ export default function TeamPage(): JSX.Element {
 
         {coaches.length > 0 ? (
           <PlayersSection
-            sectionName="Treinadores"
-            eyebrowLabel="Staff técnico"
-            description="A estrutura técnica responsável pela preparação, liderança e acompanhamento do grupo ao longo da época."
+            sectionName={teamPageContent.sections.coaches.title}
+            eyebrowLabel={teamPageContent.sections.coaches.eyebrow}
+            description={teamPageContent.sections.coaches.description}
             count={coaches.length}
           >
             {coaches.map((coach, index) => (

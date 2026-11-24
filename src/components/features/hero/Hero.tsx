@@ -5,6 +5,7 @@ import { Button } from "../../ui/button";
 import { JSX } from "react";
 
 import { SiteContainer } from "@/src/components/layout/SiteSection";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 
 /**
  * Hero component that serves as the main landing section of the website.
@@ -16,8 +17,7 @@ import { SiteContainer } from "@/src/components/layout/SiteSection";
  */
 export default function Hero(): JSX.Element {
   const heroBg = "/images/hero/hero-img.jpg";
-  const title = "A.D. AZIAS";
-  const subtitle = "Sangue, Suor e Lágrimas.";
+  const heroContent = SITE_DATA.home.hero;
 
   return (
     <section
@@ -46,7 +46,7 @@ export default function Hero(): JSX.Element {
         <div className="flex min-h-[calc(100svh-5rem)] flex-col justify-center lg:min-h-[calc(100svh-6rem)]">
           <div className="animate-fade-in max-w-5xl space-y-8">
             <p className="text-sm font-semibold uppercase tracking-[0.26em] text-primary-foreground">
-              Associação Desportiva de Azias
+              {heroContent.eyebrow}
             </p>
 
             <div className="space-y-5">
@@ -54,10 +54,10 @@ export default function Hero(): JSX.Element {
                 id="hero-title"
                 className="max-w-5xl text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[9rem]"
               >
-                {title}
+                {heroContent.title}
               </h1>
               <p className="max-w-2xl text-lg leading-8 text-primary-foreground/82 md:text-xl">
-                {subtitle}
+                {SITE_DATA.brand.slogan}
               </p>
             </div>
 
@@ -70,7 +70,7 @@ export default function Hero(): JSX.Element {
               >
                 <Link href="/calendario">
                   <BiCalendar />
-                  Ver calendário
+                  {heroContent.primaryCta}
                 </Link>
               </Button>
 
@@ -82,7 +82,7 @@ export default function Hero(): JSX.Element {
               >
                 <Link href="/contacto">
                   <BiPhone />
-                  Entrar em contacto
+                  {heroContent.secondaryCta}
                 </Link>
               </Button>
             </div>

@@ -3,6 +3,7 @@ import { Match } from "@/src/constants/data/types";
 import { BiCalendar, BiMapPin, BiTrophy } from "react-icons/bi";
 import { JSX } from "react";
 import { TEAMS } from "@/src/constants/data/teams.constants";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 
 type CalendarMatch = {
   id: string;
@@ -43,7 +44,7 @@ function parseDate(value: string): Date | null {
 
 function formatDate(value: string): string {
   const parsed = parseDate(value);
-  if (!parsed) return value || "Data por definir";
+  if (!parsed) return value || SITE_DATA.common.labels.toBeConfirmed;
 
   return new Intl.DateTimeFormat("pt-PT", {
     day: "2-digit",
@@ -77,16 +78,19 @@ function normalizeCalendarItem(item: Match): CalendarMatch {
 }
 
 function getVenueLabel(isHome: boolean | null): string {
-  if (isHome === null) return "Local por definir";
-  return isHome ? "Em casa" : "Fora";
+  if (isHome === null) return SITE_DATA.calendarSection.list.venueUnknown;
+  return isHome
+    ? SITE_DATA.calendarSection.list.venueHome
+    : SITE_DATA.calendarSection.list.venueAway;
 }
 
 function getScoreLabel(match: CalendarMatch): string {
-  if (!match.isPlayed) return "Por disputar";
+  if (!match.isPlayed) return SITE_DATA.calendarSection.list.scorePending;
   return `${match.homeScore ?? "-"} - ${match.awayScore ?? "-"}`;
 }
 
 export default function CalendarSection(): JSX.Element {
+  const calendarContent = SITE_DATA.calendarSection;
   const matches = MATCHES.map(normalizeCalendarItem).sort((a, b) => {
     const dateA = parseDate(a.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
     const dateB = parseDate(b.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
@@ -111,10 +115,10 @@ export default function CalendarSection(): JSX.Element {
   });
   const latestResult = [...matches].reverse().find((match) => match.isPlayed);
   const seasonOverview = [
-    { label: "Jogos da época", value: matches.length },
-    { label: "Encontros em casa", value: homeMatches },
-    { label: "Encontros fora", value: awayMatches },
-    { label: "Jogos disputados", value: playedMatches },
+    { label: calendarContent.aside.overview.matches, value: matches.length },
+    { label: calendarContent.aside.overview.home, value: homeMatches },
+    { label: calendarContent.aside.overview.away, value: awayMatches },
+    { label: calendarContent.aside.overview.played, value: playedMatches },
   ];
 
   return (
@@ -122,14 +126,13 @@ export default function CalendarSection(): JSX.Element {
       <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
         <div className="space-y-5">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-            Leitura da época
+            {calendarContent.aside.eyebrow}
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
-            Uma visão clara da temporada, jornada após jornada.
+            {calendarContent.aside.title}
           </h2>
           <p className="text-base leading-8 text-muted-foreground md:text-lg">
-            O calendário passa a funcionar como uma lista editorial, mais
-            legível e mais próxima da identidade de um site de clube real.
+            {calendarContent.aside.description}
           </p>
         </div>
 
@@ -152,33 +155,33 @@ export default function CalendarSection(): JSX.Element {
         <div className="space-y-5 border-t border-primary/10 pt-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
-              Próximo desafio
+              {calendarContent.aside.nextMatch.eyebrow}
             </p>
             <p className="mt-2 text-lg font-bold text-primary">
               {nextMatch
                 ? `${nextMatch.homeTeam} vs ${nextMatch.awayTeam}`
-                : "Ainda por definir"}
+                : calendarContent.aside.nextMatch.emptyTitle}
             </p>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
               {nextMatch
                 ? `${formatDate(nextMatch.date)}${nextMatch.hour ? ` às ${nextMatch.hour}` : ""}`
-                : "Sem data confirmada neste momento."}
+                : calendarContent.aside.nextMatch.emptyDescription}
             </p>
           </div>
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
-              Último resultado
+              {calendarContent.aside.latestResult.eyebrow}
             </p>
             <p className="mt-2 text-lg font-bold text-primary">
               {latestResult
                 ? `${latestResult.homeTeam} ${getScoreLabel(latestResult)} ${latestResult.awayTeam}`
-                : "Ainda sem resultados registados"}
+                : calendarContent.aside.latestResult.emptyTitle}
             </p>
             <p className="mt-2 text-sm leading-7 text-muted-foreground">
               {latestResult
                 ? `${formatDate(latestResult.date)} · ${latestResult.championship}`
-                : "Os resultados irão aparecer assim que os jogos forem disputados."}
+                : calendarContent.aside.latestResult.emptyDescription}
             </p>
           </div>
         </div>
@@ -202,7 +205,9 @@ export default function CalendarSection(): JSX.Element {
                 {formatDate(match.date)}
               </p>
               <p className="text-sm font-medium text-muted-foreground">
-                {match.hour ? `${match.hour}H` : "Hora por definir"}
+                {match.hour
+                  ? `${match.hour}H`
+                  : calendarContent.list.hourFallback}
               </p>
             </div>
 
@@ -236,11 +241,15 @@ export default function CalendarSection(): JSX.Element {
               <div className="grid gap-3 text-sm text-muted-foreground md:grid-cols-[1fr_auto] md:items-start">
                 <p className="flex items-start">
                   <BiMapPin className="mr-2 mt-0.5 shrink-0 text-primary" />
-                  <span>{match.address || "Local por definir"}</span>
+                  <span>
+                    {match.address || calendarContent.list.venueFallback}
+                  </span>
                 </p>
                 <p className="flex items-center text-primary/75">
                   <BiCalendar className="mr-2" />
-                  {match.isPlayed ? "Resultado registado" : "Jogo agendado"}
+                  {match.isPlayed
+                    ? calendarContent.list.played
+                    : calendarContent.list.scheduled}
                 </p>
               </div>
             </div>

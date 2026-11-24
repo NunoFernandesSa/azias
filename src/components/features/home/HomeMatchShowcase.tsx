@@ -3,6 +3,7 @@ import { JSX } from "react";
 import { BiCalendar, BiMapPin, BiTimer } from "react-icons/bi";
 
 import { Button } from "@/src/components/ui/button";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { MATCHES } from "@/src/constants/data/calendar.constants";
 import { TeamLogoAndName } from "../matches/TeamLogoAndName";
 import {
@@ -12,6 +13,7 @@ import {
 } from "../matches/match-utils";
 
 export default function HomeMatchShowcase(): JSX.Element {
+  const nextMatchContent = SITE_DATA.home.nextMatch;
   const normalized = MATCHES.map(normalizeMatch)
     .filter((match): match is NonNullable<ReturnType<typeof normalizeMatch>> =>
       Boolean(match),
@@ -53,10 +55,10 @@ export default function HomeMatchShowcase(): JSX.Element {
     remainingDays === null || remainingDays < 0
       ? null
       : remainingDays === 0
-        ? "É hoje"
+        ? SITE_DATA.common.labels.today
         : remainingDays === 1
-          ? "Falta 1 dia"
-          : `Faltam ${remainingDays} dias`;
+          ? nextMatchContent.countdown.oneDay
+          : `${nextMatchContent.countdown.multipleDaysPrefix} ${remainingDays} ${nextMatchContent.countdown.multipleDaysSuffix}`;
 
   const mapsHref = nextMatch?.address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextMatch.address)}`
@@ -71,13 +73,13 @@ export default function HomeMatchShowcase(): JSX.Element {
         <div className="space-y-6">
           <div className="space-y-3">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-              Próximo jogo
+              {nextMatchContent.eyebrow}
             </p>
             <h2
               id="home-next-match-title"
               className="text-3xl font-bold tracking-tight text-primary md:text-5xl"
             >
-              O próximo encontro da A.D. Azias
+              {nextMatchContent.title}
             </h2>
             {countdownText ? (
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1375d0]">
@@ -86,10 +88,8 @@ export default function HomeMatchShowcase(): JSX.Element {
             ) : null}
           </div>
 
-          <p className="max-w-xl text-base leading-8 md:text-lg bg-primary/10 p-4 rounded-md">
-            Acompanhe o próximo encontro da equipa com uma leitura clara e
-            direta, pensada para dar destaque ao jogo, ao adversário e ao
-            ambiente competitivo da temporada.
+          <p className="max-w-xl rounded-md bg-primary/10 p-4 text-base leading-8 md:text-lg">
+            {nextMatchContent.description}
           </p>
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -98,7 +98,7 @@ export default function HomeMatchShowcase(): JSX.Element {
               size="lg"
               className="rounded-sm px-7 w-full md:w-1/2"
             >
-              <Link href="/calendario">Ver calendário</Link>
+              <Link href="/calendario">{SITE_DATA.common.cta.viewCalendar}</Link>
             </Button>
             <Button
               asChild
@@ -111,7 +111,7 @@ export default function HomeMatchShowcase(): JSX.Element {
                 target="_blank"
                 rel="noreferrer"
               >
-                Ver classificação
+                {nextMatchContent.standingsCta}
               </Link>
             </Button>
           </div>
@@ -139,31 +139,34 @@ export default function HomeMatchShowcase(): JSX.Element {
               <div className="grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-2">
                 <div className="rounded-sm border border-white/12 bg-white/8 px-4 py-4 flex flex-col gap-3">
                   <div className="">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/65">
-                      Data
-                    </p>
-                    <p className="mt-3 flex items-center text-base font-semibold text-white">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white flex items-center">
                       <BiCalendar className="mr-2" />
-                      {nextMatch.date || "Por confirmar"}
+                      <span>{SITE_DATA.common.labels.date}</span>
+                    </p>
+                    <p className="flex items-center text-base font-semibold text-white">
+                      {nextMatch.date || SITE_DATA.common.labels.toBeConfirmed}
                     </p>
                   </div>
+
                   <div className="">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/65">
-                      Hora
-                    </p>
-                    <p className="mt-3 flex items-center text-base font-semibold text-white">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white flex items-center">
                       <BiTimer className="mr-2" />
-                      {nextMatch.hour ? `${nextMatch.hour}H` : "Por confirmar"}
+                      <span>{SITE_DATA.common.labels.time}</span>
+                    </p>
+                    <p className="flex items-center text-base font-semibold text-white">
+                      {nextMatch.hour
+                        ? `${nextMatch.hour}H`
+                        : SITE_DATA.common.labels.toBeConfirmed}
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-sm border border-white/12 bg-white/8 px-4 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/65">
-                    Local
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white flex items-center">
+                    <BiMapPin className="mr-2 mt-0.5 shrink-0" />
+                    <span>{SITE_DATA.common.labels.location}</span>
                   </p>
                   <p className="mt-3 flex items-start text-base font-semibold text-white">
-                    <BiMapPin className="mr-2 mt-0.5 shrink-0" />
                     {mapsHref ? (
                       <a
                         href={mapsHref}
@@ -171,10 +174,11 @@ export default function HomeMatchShowcase(): JSX.Element {
                         rel="noreferrer"
                         className="transition-opacity hover:opacity-80 hover:underline"
                       >
-                        {nextMatch.address || "Por confirmar"}
+                        {nextMatch.address ||
+                          SITE_DATA.common.labels.toBeConfirmed}
                       </a>
                     ) : (
-                      nextMatch.address || "Por confirmar"
+                      nextMatch.address || SITE_DATA.common.labels.toBeConfirmed
                     )}
                   </p>
                 </div>
@@ -182,7 +186,7 @@ export default function HomeMatchShowcase(): JSX.Element {
             </>
           ) : (
             <p className="text-base leading-7 text-white/80">
-              Ainda não existe nenhum jogo planeado no calendário.
+              {nextMatchContent.emptyState}
             </p>
           )}
         </div>

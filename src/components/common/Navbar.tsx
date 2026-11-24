@@ -2,6 +2,7 @@
 
 import { navLinks } from "@/src/constants/data/nav-links";
 import { SiteContainer } from "@/src/components/layout/SiteSection";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -57,10 +58,10 @@ export function Navbar(): JSX.Element {
 
               <div className="min-w-0 space-y-0.5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground lg:text-[11px]">
-                  Site oficial
+                  {SITE_DATA.navigation.officialLabel}
                 </p>
                 <p className="text-lg font-extrabold tracking-tight text-accent lg:text-[1.25rem] xl:text-[1.4rem]">
-                  A.D. Azias
+                  {SITE_DATA.brand.clubName}
                 </p>
               </div>
             </Link>
@@ -91,7 +92,11 @@ export function Navbar(): JSX.Element {
             <button
               onClick={() => setIsMenuOpen((current) => !current)}
               className="inline-flex items-center justify-center border border-primary/10 bg-white p-2 text-primary shadow-sm transition-colors hover:bg-muted lg:hidden"
-              aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-label={
+                isMenuOpen
+                  ? SITE_DATA.navigation.aria.closeMenu
+                  : SITE_DATA.navigation.aria.openMenu
+              }
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <BiX size={26} /> : <BiMenu size={26} />}

@@ -7,12 +7,14 @@ import { useState } from "react";
 import ProductImage from "./ProductImage";
 import ProductInfo from "./ProductInfo";
 // ---------- Types ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
+import { CONTACT } from "@/src/constants/data/contact.constants";
 import { ProductProps } from "@/src/types/shop-props";
 
 export default function ProductCard({ ...product }: ProductProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const contactHref = `mailto:azias-fc@gmail.com?subject=${encodeURIComponent(
-    `Encomenda - ${product.name ?? "Produto A.D. Azias"}`,
+  const contactHref = `${CONTACT.emailHref}?subject=${encodeURIComponent(
+    `${SITE_DATA.pages.shop.productCard.emailSubjectPrefix} - ${product.name ?? "Produto A.D. Azias"}`,
   )}`;
 
   return (
@@ -39,7 +41,7 @@ export default function ProductCard({ ...product }: ProductProps) {
             href={contactHref}
             className="text-sm font-semibold uppercase tracking-[0.18em] text-primary hover:underline"
           >
-            Pedir este produto
+            {SITE_DATA.common.cta.orderProduct}
           </Link>
         </div>
       </div>

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { JSX } from "react";
 // ---------- Types ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { ProductImageProps } from "@/src/types/shop-props";
 
 /**
@@ -21,7 +22,7 @@ export default function ProductImage({
     <div className="relative h-72 overflow-hidden border border-primary/10 bg-muted/30">
       <Image
         src={image || "/images/logo-ada.jpg"}
-        alt={alt || "Produto A.D. Azias"}
+        alt={alt || SITE_DATA.pages.shop.productCard.fallbackAlt}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
         className={`object-cover transition-transform duration-500 ${

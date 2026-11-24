@@ -1,27 +1,29 @@
+import { SITE_DATA } from "../content/site-data.constants";
+
 export const navLinks = [
   {
     id: 1,
-    label: "Início",
+    label: SITE_DATA.navigation.links.home,
     href: "/",
   },
   {
     id: 2,
-    label: "Calendário",
+    label: SITE_DATA.navigation.links.calendar,
     href: "/calendario",
   },
   {
     id: 3,
-    label: "Equipa",
+    label: SITE_DATA.navigation.links.team,
     href: "/equipa",
   },
   {
     id: 4,
-    label: "Loja",
+    label: SITE_DATA.navigation.links.shop,
     href: "/loja",
   },
   {
     id: 5,
-    label: "Contacto",
+    label: SITE_DATA.navigation.links.contact,
     href: "/contacto",
   },
 ];

@@ -10,6 +10,7 @@ import { PlayerProps } from "@/src/types/team-props";
 
 // ---------- Utils ----------
 import { cn } from "@/lib/utils";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 
 /**
  * A card component for a player.
@@ -30,11 +31,12 @@ export default function PlayerCard({
   stats,
   className,
 }: PlayerProps): JSX.Element {
+  const playerCardContent = SITE_DATA.pages.team.cards;
   const hasNumber = typeof number === "number" && number > 0;
   const statItems = [
-    { label: "Jogos", value: stats?.matches },
-    { label: "Golos", value: stats?.goals },
-    { label: "Assist.", value: stats?.assists },
+    { label: playerCardContent.stats.matches, value: stats?.matches },
+    { label: playerCardContent.stats.goals, value: stats?.goals },
+    { label: playerCardContent.stats.assists, value: stats?.assists },
   ].filter((item) => item.value !== undefined);
 
   return (
@@ -76,7 +78,7 @@ export default function PlayerCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary/65 sm:text-[11px]">
-              Plantel principal
+              {playerCardContent.playerEyebrow}
             </p>
             <div className="mt-2 flex flex-col items-start gap-2">
               <h3 className="break-words text-lg font-bold leading-tight tracking-tight text-primary md:text-xl">
@@ -87,7 +89,7 @@ export default function PlayerCard({
 
           {age ? (
             <span className="shrink-0 border border-primary/10 px-3 py-1 text-[11px] font-semibold text-primary/75 sm:text-xs">
-              {age} anos
+              {age} {SITE_DATA.common.labels.ageSuffix}
             </span>
           ) : null}
         </div>

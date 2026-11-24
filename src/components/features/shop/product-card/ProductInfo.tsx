@@ -3,6 +3,7 @@ import { JSX } from "react";
 // ---------- Components ----------
 import ProductPrice from "./ProductPrice";
 // ---------- Types ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { ProductProps } from "@/src/types/shop-props";
 
 /**
@@ -19,7 +20,7 @@ export default function ProductInfo({
   return (
     <>
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary/65">
-        Loja oficial
+        {SITE_DATA.pages.shop.productCard.eyebrow}
       </p>
       <h3 className="mb-2 mt-3 line-clamp-2 text-lg font-bold text-primary transition-colors group-hover:text-primary/80">
         {name}

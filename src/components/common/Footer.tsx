@@ -5,11 +5,13 @@ import { BiEnvelope, BiMapPin, BiPhoneCall } from "react-icons/bi";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 
 import { SiteContainer } from "@/src/components/layout/SiteSection";
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { CONTACT } from "@/src/constants/data/contact.constants";
 import { navLinks } from "@/src/constants/data/nav-links";
 
 export default function Footer(): JSX.Element {
   const currentYear = new Date().getFullYear();
+  const footerContent = SITE_DATA.footer;
   const phoneNumber = CONTACT.phoneDisplay;
   const email = CONTACT.email;
   const address = CONTACT.address;
@@ -38,21 +40,22 @@ export default function Footer(): JSX.Element {
                 </div>
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.24em] text-secondary">
-                    Clube Amador INATEL
+                    {footerContent.clubLabel}
                   </p>
-                  <h2 className="mt-1 text-2xl font-bold">A.D. AZIAS</h2>
+                  <h2 className="mt-1 text-2xl font-bold">
+                    {SITE_DATA.brand.clubNameDisplay}
+                  </h2>
                 </div>
               </div>
 
               <p className="max-w-md text-sm leading-7 text-primary-foreground/80">
-                Um clube movido pela paixão pelo futebol, pela ligação à
-                comunidade e pela vontade de representar Azias com orgulho.
+                {footerContent.description}
               </p>
             </div>
 
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-secondary">
-                Navegação
+                {footerContent.navigationTitle}
               </p>
               <nav className="mt-4 flex flex-col gap-3">
                 {navLinks.map(({ id, href, label }) => (
@@ -69,7 +72,7 @@ export default function Footer(): JSX.Element {
 
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-secondary">
-                Contacto
+                {footerContent.contactTitle}
               </p>
               <div className="mt-4 flex flex-col gap-4 text-sm text-primary-foreground/80">
                 <Link
@@ -103,11 +106,10 @@ export default function Footer(): JSX.Element {
 
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-secondary">
-                Comunidade
+                {footerContent.communityTitle}
               </p>
               <p className="mt-4 text-sm leading-7 text-primary-foreground/80">
-                Acompanha o clube nas redes sociais e fica a par das novidades,
-                jogos e momentos da equipa.
+                {footerContent.communityDescription}
               </p>
               <div className="mt-4 flex gap-3">
                 <Link
@@ -134,11 +136,10 @@ export default function Footer(): JSX.Element {
 
           <div className="flex flex-col gap-3 pt-6 text-sm text-primary-foreground/70 md:flex-row md:items-center md:justify-between">
             <p>
-              &copy; {currentYear} A.D. AZIAS. Todos os direitos reservados.
+              &copy; {currentYear} {SITE_DATA.brand.clubNameDisplay}.{" "}
+              {footerContent.copyrightSuffix}
             </p>
-            <p>
-              Desenvolvido para valorizar o clube, os parceiros e a comunidade.
-            </p>
+            <p>{footerContent.signature}</p>
           </div>
         </SiteContainer>
       </div>

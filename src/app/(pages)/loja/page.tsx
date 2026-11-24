@@ -1,4 +1,5 @@
 // ---------- React/Next ----------
+import type { Metadata } from "next";
 import Link from "next/link";
 import { JSX } from "react";
 import { BiEnvelope, BiPackage, BiPhoneCall } from "react-icons/bi";
@@ -10,8 +11,18 @@ import { SiteSection } from "@/src/components/layout/SiteSection";
 import { Button } from "@/src/components/ui/button";
 
 // ---------- Constants ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { CONTACT } from "@/src/constants/data/contact.constants";
 import { products } from "@/src/constants/data/shop.constants";
+
+export const metadata: Metadata = {
+  title: SITE_DATA.seo.shop.title,
+  description: SITE_DATA.seo.shop.description,
+  openGraph: {
+    title: SITE_DATA.seo.shop.title,
+    description: SITE_DATA.seo.shop.description,
+  },
+};
 
 /**
  * @description Shopping page component
@@ -20,25 +31,24 @@ import { products } from "@/src/constants/data/shop.constants";
 export default function ShoppingPage(): JSX.Element {
   const phoneHref = CONTACT.phoneHref;
   const emailHref = CONTACT.emailHref;
+  const shopPageContent = SITE_DATA.pages.shop;
 
   return (
     <SiteSection className="pt-28 md:pt-32" size="wide">
       <PageIntro
-        eyebrow="Loja oficial"
-        title="Merch do Clube"
-        description="Descobre a coleção oficial da A.D. Azias, apoia o clube e encomenda os teus produtos de forma simples, direta e sem complicações."
+        eyebrow={shopPageContent.eyebrow}
+        title={shopPageContent.title}
+        description={shopPageContent.description}
         aside={
           <div className="space-y-5 bg-amber-100 p-6 rounded-md">
             <div className="flex items-start gap-3 border-b border-primary/10 pb-5">
               <BiPackage size={96} className="mt-1 text-primary" />
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-                  Como encomendar
+                  {shopPageContent.order.title}
                 </p>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                  Indica o produto, o tamanho pretendido e os teus dados de
-                  contacto. Depois confirmamos disponibilidade, pagamento e
-                  entrega.
+                  {shopPageContent.order.description}
                 </p>
               </div>
             </div>
@@ -52,7 +62,7 @@ export default function ShoppingPage(): JSX.Element {
               >
                 <Link href={phoneHref}>
                   <BiPhoneCall />
-                  Ligar agora
+                  {SITE_DATA.common.cta.callNow}
                 </Link>
               </Button>
               <Button
@@ -63,7 +73,7 @@ export default function ShoppingPage(): JSX.Element {
               >
                 <Link href={emailHref}>
                   <BiEnvelope />
-                  Enviar e-mail
+                  {SITE_DATA.common.cta.sendEmail}
                 </Link>
               </Button>
             </div>

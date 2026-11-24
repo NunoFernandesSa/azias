@@ -3,6 +3,7 @@ import { JSX } from "react";
 // ---------- Components ----------
 import ProductCard from "./product-card/ProductCard";
 // ---------- Types ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { ProductProps } from "@/src/types/shop-props";
 
 /**
@@ -22,21 +23,22 @@ export default function ShopGrid({
 }: {
   products: ProductProps[];
 }): JSX.Element {
+  const shopCollectionContent = SITE_DATA.pages.shop.collection;
+
   return (
     <section className="space-y-10">
       <div className="flex flex-col gap-4 border-t border-primary/10 pt-6">
         <div className="space-y-2">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            Coleção disponível
+            {shopCollectionContent.eyebrow}
           </p>
           <h2 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
-            Produtos oficiais da A.D. Azias
+            {shopCollectionContent.title}
           </h2>
         </div>
 
         <p className="max-w-3xl text-base leading-8 text-muted-foreground md:text-lg">
-          Escolhe os produtos oficiais do clube e leva contigo as cores da A.D.
-          Azias, dentro e fora dos dias de jogo.
+          {shopCollectionContent.description}
         </p>
       </div>
 

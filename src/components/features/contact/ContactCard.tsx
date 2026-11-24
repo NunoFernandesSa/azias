@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JSX } from "react";
 
 // ---------- Constants ----------
+import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 import { CONTACT } from "@/src/constants/data/contact.constants";
 
 // ---------- Components ----------
@@ -21,6 +22,7 @@ import { FaFacebook, FaInstagram } from "react-icons/fa";
  * @returns {JSX.Element} - the contact card component
  */
 export default function ContactCard(): JSX.Element {
+  const contactCardContent = SITE_DATA.pages.contact.contactCard;
   const phoneNumber = CONTACT.phoneDisplay;
   const phoneHref = CONTACT.phoneHref;
   const email = CONTACT.email;
@@ -30,19 +32,19 @@ export default function ContactCard(): JSX.Element {
   const contactItems = [
     {
       icon: BiPhoneCall,
-      label: "Telefone",
+      label: contactCardContent.labels.phone,
       value: phoneNumber,
       href: phoneHref,
     },
     {
       icon: BiEnvelope,
-      label: "Email",
+      label: contactCardContent.labels.email,
       value: email,
       href: emailHref,
     },
     {
       icon: BiMapPin,
-      label: "Morada",
+      label: contactCardContent.labels.address,
       value: address,
       href: mapsHref,
       external: true,
@@ -53,18 +55,17 @@ export default function ContactCard(): JSX.Element {
     <section aria-labelledby="contact-title" className="space-y-8">
       <div className="space-y-4">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-          Falar connosco
+          {contactCardContent.eyebrow}
         </p>
         <div className="space-y-3">
           <h2
             id="contact-title"
             className="text-3xl font-bold tracking-tight text-primary md:text-4xl"
           >
-            Informações de contacto
+            {contactCardContent.title}
           </h2>
           <p className="max-w-xl text-base leading-8 text-muted-foreground md:text-lg">
-            Estamos disponíveis para esclarecer dúvidas, receber apoios e
-            aproximar mais pessoas do clube.
+            {contactCardContent.description}
           </p>
         </div>
       </div>
@@ -98,12 +99,11 @@ export default function ContactCard(): JSX.Element {
           <div className="flex items-center gap-3 text-primary">
             <BiTimeFive size={22} />
             <p className="text-sm font-semibold uppercase tracking-[0.18em]">
-              Disponibilidade
+              {contactCardContent.availabilityTitle}
             </p>
           </div>
           <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
-            Envie-nos uma mensagem e responderemos assim que possível. Também
-            pode acompanhar a atividade do clube nas redes sociais.
+            {contactCardContent.availabilityDescription}
           </p>
         </div>
 
@@ -117,10 +117,10 @@ export default function ContactCard(): JSX.Element {
               href={CONTACT.facebook}
               target="_blank"
               rel="noreferrer"
-              title="Facebook"
+              title={contactCardContent.social.facebook}
             >
               <FaFacebook />
-              Facebook
+              {contactCardContent.social.facebook}
             </Link>
           </Button>
           <Button
@@ -132,10 +132,10 @@ export default function ContactCard(): JSX.Element {
               href={CONTACT.instagram}
               target="_blank"
               rel="noreferrer"
-              title="Instagram"
+              title={contactCardContent.social.instagram}
             >
               <FaInstagram />
-              Instagram
+              {contactCardContent.social.instagram}
             </Link>
           </Button>
         </div>
