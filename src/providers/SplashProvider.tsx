@@ -66,15 +66,14 @@ export default function SplashProvider({ children }: SplashProviderProps) {
               Site oficial
             </p>
 
-            <div className="relative flex h-40 w-40 items-center justify-center border border-primary/10 bg-white p-3 shadow-[0_25px_80px_rgba(18,38,58,0.10)] md:h-48 md:w-48">
-              <div className="absolute inset-3 border border-primary/6" />
+            <div className="relative flex h-40 w-40 items-center justify-center border border-primary/10 bg-white p-3 shadow-[0_25px_80px_rgba(18,38,58,0.10)] md:h-48 md:w-48 rounded-full">
               <Image
                 src={logo}
                 alt="Logo do clube"
                 width={192}
                 height={192}
                 sizes="(max-width: 768px) 160px, 192px"
-                className="relative h-full w-full object-cover"
+                className="relative h-full w-full object-cover rounded-full"
                 priority
               />
             </div>
