@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: SITE_DATA.seo.defaultTitle,
   description: SITE_DATA.seo.defaultDescription,
-  keywords: SITE_DATA.seo.keywords,
+  keywords: [...SITE_DATA.seo.keywords],
   icons: [
     { url: "/favicon.ico" },
     { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
