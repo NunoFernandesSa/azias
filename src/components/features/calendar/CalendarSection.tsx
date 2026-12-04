@@ -153,7 +153,7 @@ export default function CalendarSection(): JSX.Element {
         </div>
 
         <div className="space-y-5 border-t border-primary/10 pt-6">
-          <div>
+          <div className="rounded-lg bg-accent/10 p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
               {calendarContent.aside.nextMatch.eyebrow}
             </p>
@@ -169,7 +169,7 @@ export default function CalendarSection(): JSX.Element {
             </p>
           </div>
 
-          <div>
+          <div className="rounded-lg bg-primary/5 p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/70">
               {calendarContent.aside.latestResult.eyebrow}
             </p>
@@ -191,9 +191,9 @@ export default function CalendarSection(): JSX.Element {
         {matches.map((match, index) => (
           <article
             key={match.id}
-            className={`grid gap-5 border-b border-primary/10 py-7 md:grid-cols-[9.5rem_1fr] md:gap-8 ${
+            className={`grid gap-5 border-b border-primary/10 px-4 py-10 md:grid-cols-[9.5rem_1fr] md:gap-8 ${
               index === 0 ? "pt-0" : ""
-            }`}
+            } ${index % 2 === 1 ? "bg-accent/20" : ""}`}
           >
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/70">
