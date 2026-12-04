@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BiCalendar, BiPhone } from "react-icons/bi";
+import { BiCalendar, BiChevronDown, BiPhone } from "react-icons/bi";
 import { Button } from "../../ui/button";
 import { JSX } from "react";
 
@@ -8,21 +8,19 @@ import { SiteContainer } from "@/src/components/layout/SiteSection";
 import { SITE_DATA } from "@/src/constants/content/site-data.constants";
 
 /**
- * Hero component that serves as the main landing section of the website.
- * Features a full-viewport background image with overlay gradient, centered content
- * including the club name, tagline, and primary call-to-action buttons for navigation.
- *
- * @component
- * @returns {JSX.Element} Rendered Hero section with background media, content, and scroll prompt
+ * Hero cinématique : image plein cadre avec vignette et dégradé pour la profondeur,
+ * contenu centré minimaliste, badges flottants (compétition, époque, localisation)
+ * et indicateur de scroll animé.
  */
 export default function Hero(): JSX.Element {
   const heroBg = "/images/hero/hero-img.jpg";
   const heroContent = SITE_DATA.home.hero;
+  const { brand } = SITE_DATA;
 
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden"
+      className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#102033]"
     >
       <Image
         src={heroBg}
@@ -30,65 +28,92 @@ export default function Hero(): JSX.Element {
         aria-hidden="true"
         fill
         sizes="100vw"
-        className="absolute inset-0 object-cover object-center brightness-65"
+        className="absolute inset-0 object-cover object-center brightness-[0.5]"
         priority
       />
+
+      {/* Vignette cinématographique */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.10),_transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(19,117,208,0.12),_transparent_26%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(16,32,51,0.92)_100%)]"
       />
+      {/* Profondeur en bas pour la lisibilité */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-br from-[#102033]/90 via-[#102033]/68 to-[#102033]/42"
+        className="absolute inset-0 bg-linear-to-t from-[#102033] via-[#102033]/45 to-transparent"
       />
 
-      <SiteContainer className="relative z-10 py-8 md:py-10 lg:py-12">
-        <div className="flex min-h-[calc(100svh-5rem)] flex-col justify-center lg:min-h-[calc(100svh-6rem)]">
-          <div className="animate-fade-in max-w-5xl space-y-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.26em] text-primary-foreground">
-              {heroContent.eyebrow}
-            </p>
+      {/* Badges flottants */}
+      <SiteContainer className="absolute inset-x-0 top-0 z-20 pt-8">
+        <div className="flex items-center justify-between text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-white/70">
+          <span>{brand.competitionLabel}</span>
+          <span className="hidden sm:block">
+            {brand.season} · {brand.location}
+          </span>
+        </div>
+      </SiteContainer>
 
-            <div className="space-y-5">
-              <h1
-                id="hero-title"
-                className="max-w-5xl text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-[9rem]"
-              >
-                {heroContent.title}
-              </h1>
-              <p className="max-w-2xl text-lg leading-8 text-primary-foreground/82 md:text-xl">
-                {SITE_DATA.brand.slogan}
-              </p>
-            </div>
+      {/* Contenu central */}
+      <SiteContainer className="relative z-10 py-24">
+        <div className="animate-fade-in flex flex-col items-center text-center">
+          <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.32em] text-white/80">
+            <span aria-hidden="true" className="h-px w-8 bg-white/40 sm:w-12" />
+            {heroContent.eyebrow}
+            <span aria-hidden="true" className="h-px w-8 bg-white/40 sm:w-12" />
+          </p>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button
-                asChild
-                variant="default"
-                size="lg"
-                className="w-full rounded-sm border border-[#1375d0]/15 px-7 sm:w-auto"
-              >
-                <Link href="/calendario">
-                  <BiCalendar />
-                  {heroContent.primaryCta}
-                </Link>
-              </Button>
+          <h1
+            id="hero-title"
+            className="mt-6 text-5xl font-bold uppercase tracking-tight text-white sm:text-7xl lg:text-8xl xl:text-[8.5rem]"
+          >
+            {heroContent.title}
+          </h1>
 
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="w-full rounded-sm border-white/25 bg-transparent px-7 text-white hover:bg-white hover:text-primary sm:w-auto"
-              >
-                <Link href="/contacto">
-                  <BiPhone />
-                  {heroContent.secondaryCta}
-                </Link>
-              </Button>
-            </div>
+          <span
+            aria-hidden="true"
+            className="mt-8 h-px w-24 bg-linear-to-r from-transparent via-accent to-transparent"
+          />
+
+          <p className="mt-8 max-w-2xl text-lg font-medium italic text-white/85 md:text-2xl">
+            {brand.slogan}
+          </p>
+
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button
+              asChild
+              variant="default"
+              size="lg"
+              className="w-full rounded-full px-8 sm:w-auto"
+            >
+              <Link href="/calendario">
+                <BiCalendar />
+                {heroContent.primaryCta}
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="ghost"
+              size="lg"
+              className="w-full rounded-full border border-white/25 bg-white/5 px-8 text-white backdrop-blur-sm hover:bg-white hover:text-primary sm:w-auto"
+            >
+              <Link href="/contacto">
+                <BiPhone />
+                {heroContent.secondaryCta}
+              </Link>
+            </Button>
           </div>
         </div>
       </SiteContainer>
+
+      {/* Indicateur de scroll */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-6 z-10 flex flex-col items-center gap-2 text-white/60"
+      >
+        <span className="h-8 w-px bg-linear-to-b from-transparent to-white/50" />
+        <BiChevronDown className="size-5 animate-bounce" />
+      </div>
     </section>
   );
 }
