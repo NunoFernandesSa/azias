@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { Spinner } from "@components/common/Spinner";
 import { useEffect, useState } from "react";
+import { FaFutbol } from "react-icons/fa";
 
 interface SplashProviderProps {
   children: React.ReactNode;
 }
 
-const SPLASH_DURATION_MS = 1150;
+const SPLASH_DURATION_MS = 1000;
 const SPLASH_EXIT_DURATION_MS = 450;
 
 export default function SplashProvider({ children }: SplashProviderProps) {
@@ -50,11 +50,15 @@ export default function SplashProvider({ children }: SplashProviderProps) {
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(19,117,208,0.16),_transparent_26%),radial-gradient(circle_at_bottom_right,_rgba(49,65,83,0.12),_transparent_28%)]"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(19,117,208,0.16),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(49,65,83,0.12),transparent_28%)]"
           />
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/8"
+            className="absolute left-1/2 top-1/2 h-128 w-lg -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/8"
+          />
+          <FaFutbol
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-128 w-lg -translate-x-1/2 -translate-y-1/2 text-primary/6 animate-spin animation-duration-[45s]"
           />
 
           <div className="relative flex w-full max-w-xl flex-col items-center text-center">
@@ -86,14 +90,17 @@ export default function SplashProvider({ children }: SplashProviderProps) {
             </div>
 
             <div className="mt-8 flex items-center gap-4">
-              <Spinner className="h-10 w-10 border-[3px] border-[#1375d0]/20 border-t-[#1375d0]" />
-              <span className="text-sm font-semibold uppercase tracking-[0.24em] text-primary/72">
+              <FaFutbol
+                aria-hidden="true"
+                className="h-10 w-10 animate-spin text-accent animation-duration-[2.6s]"
+              />
+              <span className="text-sm font-semibold uppercase tracking-[0.24em] text-primary/70">
                 Carregando
               </span>
             </div>
 
             <div className="mt-6 h-px w-full max-w-sm overflow-hidden bg-primary/10">
-              <div className="h-full w-1/3 animate-pulse bg-[#1375d0]" />
+              <div className="h-full w-1/3 animate-pulse bg-accent" />
             </div>
           </div>
         </div>
